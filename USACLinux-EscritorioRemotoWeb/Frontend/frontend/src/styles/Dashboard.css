@@ -1,0 +1,71 @@
+
+
+.dashboard {
+    height: 100vh;           /* 100% de la altura de la pantalla */
+    width: 100vw;            /* 100% del ancho */
+    background: #f5d9f5;     /* Fondo rosita uniforme */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;        /* Evita scroll innecesario */
+}
+
+/* Header (asumiendo que tienes uno) */
+.dashboard > :first-child {
+    flex-shrink: 0;          /* No se comprime */
+}
+
+/* Contenido principal */
+.dashboard-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 280px 1fr;  /* Métricas fijas, viewer crece */
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    height: 100%;            /* Ocupa todo el espacio disponible */
+}
+
+.left-panel,
+.center-panel-fullwidth {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    overflow-y: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* PRIORIDAD: ScreenViewer ocupa TODO el espacio */
+.center-panel-fullwidth {
+    min-height: 0;           /* Permite que flex lo ajuste */
+    display: flex;
+    flex-direction: column;
+}
+
+/* RESPONSIVE: En pantallas pequeñas, viewer arriba y más grande */
+@media (max-width: 1200px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .center-panel-fullwidth { order: 1; }
+    .left-panel { order: 2; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-content {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .left-panel,
+    .center-panel-fullwidth {
+        border-radius: 12px;
+        padding: 16px;
+    }
+}

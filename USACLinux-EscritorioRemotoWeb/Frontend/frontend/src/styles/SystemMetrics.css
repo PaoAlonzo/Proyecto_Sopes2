@@ -1,0 +1,172 @@
+.system-metrics {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 55px 80px;
+    /* ← Más padding horizontal */
+    box-shadow: 0 12px 32px rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 182, 193, 0.4);
+    width: 100%;
+    max-width: none;
+    /* ← Sin límite de ancho */
+    flex: 0 0 700px;
+    /* ← MÁS ANCHO para ocupar más espacio */
+}
+
+.system-metrics h3 {
+    margin: 0 0 50px 0;
+    /* ← MÁS espacio debajo del título */
+    font-size: 2rem;
+    /* ← MÁS GRANDE */
+    font-weight: 800;
+    color: #d85d8a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.system-metrics h3::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #ff69b4;
+    border-radius: 50%;
+}
+
+.metrics-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    /* ← MUCHO más espacio entre CPU y RAM */
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* ← Centrar contenido */
+    gap: 24px;
+    /* ← Más espacio */
+    padding: 32px;
+    /* ← Mucho padding */
+    background: rgba(255, 240, 245, 0.7);
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 182, 193, 0.25);
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(255, 182, 193, 0.4);
+}
+
+/* Fila superior: solo gráfica  */
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* ← Centrar gráfica */
+    width: 100%;
+}
+
+.metric-icon {
+    display: none;
+    /* ← OCULTAR ÍCONO */
+}
+
+.metric-chart {
+    width: 180px;
+    /* ← Tamaño adecuado para ver bien el círculo */
+    height: 190px;
+    flex-shrink: 0;
+    position: relative;
+    /* Para posicionar el porcentaje encima */
+}
+
+.percentage-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.9rem;
+    /* ← Proporcionado para gráficas de 180px */
+    font-weight: 800;
+    color: #ff69b4;
+    /* ← Color rosa vibrante */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.9);
+    /* Sombra para mejor legibilidad */
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #f5c6d6;
+    stroke-width: 4;
+    /* ← Más delgado para ver mejor el círculo */
+}
+
+.circle {
+    fill: none;
+    stroke-width: 4;
+    /* ← Más delgado para ver mejor el círculo */
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.6s ease, stroke 0.3s ease;
+}
+
+.percentage {
+    font-size: 1.8rem;
+    /* ← AÚN MÁS GRANDE */
+    font-weight: 900;
+    text-anchor: middle;
+    fill: #222;
+    /* Color oscuro para visibilidad */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    dominant-baseline: central;
+    /* Centrado vertical */
+}
+
+/*  INFO DETALLADA */
+.metric-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 6px;
+    width: 100%;
+    text-align: center;
+    /* ← Centrar texto */
+}
+
+.metric-label {
+    margin: 0;
+    font-size: 1.7rem;
+    /* ← MUCHO MÁS GRANDE */
+    font-weight: 800;
+    color: #d85d8a;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.metric-desc {
+    margin: 0;
+    font-size: 1.5rem;
+    /* ← MUCHO MÁS GRANDE */
+    color: #666;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.metric-details {
+    margin: 10px 0 0 0;
+    font-size: 1.4rem;
+    /* ← MUCHO MÁS GRANDE */
+    color: #555;
+    font-family: 'Courier New', monospace;
+    background: rgba(255, 182, 193, 0.2);
+    padding: 14px 22px;
+    /* ← Más padding */
+    border-radius: 10px;
+    border-left: 4px solid #ffb6c1;
+    font-weight: 600;
+}

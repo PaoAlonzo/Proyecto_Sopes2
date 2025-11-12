@@ -1,0 +1,217 @@
+/* Login.css - CUADRO GIGANTE + ÍCONOS SALIDOS + PROPORCIÓN PERFECTA */
+
+.login-page {
+  min-height: 100vh;
+  background: #f9e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  font-family: 'Segoe UI', sans-serif;
+  perspective: 1600px;
+}
+
+.login-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CUADRO BLANCO MÁS GRANDE */
+.login-container {
+  width: 720px;                    /* +100px más ancho */
+  max-width: 94vw;
+  background: #ffffff;
+  border-radius: 52px;             /* Bordes más suaves */
+  padding: 88px 80px;              /* Mucho más espacio interno */
+  box-shadow: 
+    0 24px 60px rgba(255, 182, 193, 0.4),
+    0 10px 24px rgba(0, 0, 0, 0.14);
+  text-align: center;
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  position: relative;
+  overflow: visible;               /* ¡Importante! para que los íconos se vean */
+  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Brillo al hover */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -70%;
+  left: -70%;
+  width: 240%;
+  height: 240%;
+  background: radial-gradient(circle, rgba(255,255,255,0.55) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.login-container:hover::before {
+  opacity: 1;
+}
+
+/* Hover: más dramático */
+.login-container:hover {
+  transform: translateY(-22px) rotateX(5deg);
+  box-shadow: 
+    0 44px 100px rgba(255, 182, 193, 0.55),
+    0 0 120px rgba(255, 105, 180, 0.3);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-14px) rotateX(2.5deg); }
+}
+
+.login-title {
+  color: #d85d8a;
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 56px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Input más alto y espaciado */
+.input-group {
+  position: relative;
+  margin-bottom: 44px;             /* Más espacio entre inputs */
+}
+
+.input-group input {
+  width: 100%;
+  padding: 26px 32px;
+  padding-left: 60px;              /* Espacio para el círculo que sobresale */
+  padding-right: 60px;
+  border: 3.5px solid #f5c6d6;
+  border-radius: 70px;
+  background: rgba(255, 255, 255, 0.97);
+  font-size: 1.3rem;
+  color: #333;
+  outline: none;
+  transition: all 0.4s ease;
+  box-sizing: border-box;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.input-group input::placeholder {
+  color: #d85d8a;
+  font-weight: 500;
+}
+
+.input-group input:focus {
+  border-color: #ff8fb1;
+  box-shadow: 0 0 0 7px rgba(255, 143, 177, 0.35);
+  transform: scale(1.02);
+}
+
+/* ÍCONOS GIGANTES (80px) FUERA DEL INPUT */
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 80px;
+  background: #ffb6c1;
+  border: 5px solid #ff9eb2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 14px 36px rgba(255, 182, 193, 0.55),
+    0 0 24px rgba(255, 105, 180, 0.35);
+}
+
+/* Posición: mitad fuera */
+.input-icon.left {
+  left: -40px;
+}
+
+.input-icon.right {
+  right: -40px;
+}
+
+.input-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke: white;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Focus: crecen y brillan */
+.input-group input:focus ~ .input-icon {
+  background: #ff9eb2;
+  border-color: #ff80ab;
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 
+    0 18px 44px rgba(255, 128, 171, 0.7),
+    0 0 36px rgba(255, 105, 180, 0.5);
+}
+
+/* Botón más grande */
+.login-form button {
+  width: 100%;
+  padding: 26px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 70px;
+  background: #e89fb0;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3.5px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 12px 32px rgba(232, 159, 176, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-form button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transition: 0.8s;
+}
+
+.login-form button:hover::before {
+  left: 100%;
+}
+
+.login-form button:hover:not(:disabled) {
+  background: #e08da0;
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(232, 159, 176, 0.55);
+}
+
+.login-form button:disabled {
+  background: #f5d0da;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.login-error {
+  color: #e63946;
+  font-size: 1.1rem;
+  margin-top: 24px;
+  font-weight: 600;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
